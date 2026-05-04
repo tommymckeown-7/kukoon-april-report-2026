@@ -1,0 +1,1216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kukoon — April 2026 Performance Report</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Text:ital@0;1&family=Work+Sans:wght@300;400;500;600;700&family=Spline+Sans+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --slate-dark: #2B3A42;
+    --slate-mid: #4A6670;
+    --slate-light: #7A9BAA;
+    --slate-bg: #E8ECEE;
+    --slate-card: #F4F7F8;
+    --white: #FFFFFF;
+    --accent: #5C8FA0;
+    --accent-warm: #C4805A;
+    --green: #4A8C6F;
+    --red: #A84444;
+    --green-light: #E8F5EE;
+    --red-light: #F5E8E8;
+    --border: #D0D9DC;
+    --text-primary: #2B3A42;
+    --text-secondary: #4A6670;
+    --text-muted: #7A9BAA;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Work Sans', sans-serif;
+    background: #DDE3E6;
+    color: var(--text-primary);
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  /* ─── HEADER ─── */
+  .report-header {
+    background: var(--slate-dark);
+    color: white;
+    padding: 40px 48px 36px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    border-bottom: 3px solid var(--accent);
+  }
+  .header-left h1 {
+    font-family: 'DM Serif Text', serif;
+    font-size: 32px;
+    font-weight: 400;
+    letter-spacing: -0.3px;
+    line-height: 1.1;
+    color: white;
+  }
+  .header-left .subtitle {
+    font-family: 'Spline Sans Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--slate-light);
+    margin-top: 6px;
+  }
+  .header-right {
+    text-align: right;
+  }
+  .header-right .big-rev {
+    font-family: 'DM Serif Text', serif;
+    font-size: 42px;
+    color: white;
+    line-height: 1;
+  }
+  .header-right .rev-label {
+    font-family: 'Spline Sans Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--slate-light);
+    margin-bottom: 4px;
+  }
+  .pill {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    font-family: 'Spline Sans Mono', monospace;
+  }
+  .pill-green { background: rgba(74,140,111,0.25); color: #7DCCAA; }
+  .pill-red { background: rgba(168,68,68,0.25); color: #E8928A; }
+  .pill-neutral { background: rgba(255,255,255,0.12); color: rgba(255,255,255,0.75); }
+
+  /* ─── LAYOUT ─── */
+  .report-body {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 32px 24px 60px;
+  }
+
+  .section {
+    margin-bottom: 36px;
+  }
+  .section-title {
+    font-family: 'Spline Sans Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .section-title::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* ─── CARDS ─── */
+  .cards-row {
+    display: grid;
+    gap: 14px;
+  }
+  .cards-4 { grid-template-columns: repeat(4, 1fr); }
+  .cards-3 { grid-template-columns: repeat(3, 1fr); }
+  .cards-2 { grid-template-columns: repeat(2, 1fr); }
+  .cards-5 { grid-template-columns: repeat(5, 1fr); }
+
+  .card {
+    background: var(--white);
+    border-radius: 10px;
+    padding: 18px 20px;
+    border: 1px solid var(--border);
+  }
+  .card-dark {
+    background: var(--slate-dark);
+    color: white;
+    border-color: transparent;
+  }
+  .card-accent {
+    background: var(--accent);
+    color: white;
+    border-color: transparent;
+  }
+
+  .card-label {
+    font-family: 'Spline Sans Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 6px;
+  }
+  .card-dark .card-label, .card-accent .card-label {
+    color: rgba(255,255,255,0.55);
+  }
+  .card-value {
+    font-family: 'DM Serif Text', serif;
+    font-size: 26px;
+    color: var(--slate-dark);
+    line-height: 1.1;
+    margin-bottom: 4px;
+  }
+  .card-dark .card-value, .card-accent .card-value {
+    color: white;
+  }
+  .card-sub {
+    font-size: 12px;
+    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .card-dark .card-sub, .card-accent .card-sub {
+    color: rgba(255,255,255,0.6);
+  }
+  .delta-up { color: var(--green); font-weight: 600; }
+  .delta-dn { color: var(--red); font-weight: 600; }
+
+  /* ─── WIDE CARD ─── */
+  .wide-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .wide-card-header {
+    background: var(--slate-dark);
+    color: white;
+    padding: 14px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .wide-card-header h3 {
+    font-family: 'DM Serif Text', serif;
+    font-size: 17px;
+    font-weight: 400;
+  }
+  .wide-card-body {
+    padding: 20px;
+  }
+
+  /* ─── TABLE ─── */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+  thead tr {
+    background: var(--slate-bg);
+  }
+  thead th {
+    font-family: 'Spline Sans Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    padding: 9px 12px;
+    text-align: left;
+    font-weight: 500;
+    border-bottom: 1px solid var(--border);
+  }
+  thead th.num { text-align: right; }
+  tbody tr {
+    border-bottom: 1px solid var(--border);
+    transition: background 0.15s;
+  }
+  tbody tr:last-child { border-bottom: none; }
+  tbody tr:hover { background: var(--slate-card); }
+  tbody td {
+    padding: 10px 12px;
+    color: var(--text-primary);
+  }
+  tbody td.num { text-align: right; font-variant-numeric: tabular-nums; }
+  tbody td.bold { font-weight: 600; }
+  tfoot tr { border-top: 2px solid var(--slate-dark); }
+  tfoot td {
+    padding: 10px 12px;
+    font-weight: 600;
+    color: var(--slate-dark);
+    font-size: 13px;
+  }
+  tfoot td.num { text-align: right; }
+
+  /* ─── BAR CHART ─── */
+  .bar-chart { display: flex; flex-direction: column; gap: 10px; }
+  .bar-row { display: flex; align-items: center; gap: 12px; }
+  .bar-label { width: 90px; font-size: 12px; color: var(--text-secondary); text-align: right; flex-shrink: 0; }
+  .bar-track { flex: 1; height: 20px; background: var(--slate-bg); border-radius: 4px; overflow: hidden; }
+  .bar-fill { height: 100%; border-radius: 4px; transition: width 0.3s; }
+  .bar-value { width: 80px; font-size: 12px; font-weight: 600; color: var(--text-primary); flex-shrink: 0; }
+  .bar-pct { width: 40px; font-size: 11px; color: var(--text-muted); flex-shrink: 0; text-align: right; }
+
+  /* ─── SPLIT ROW ─── */
+  .split-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+
+  /* ─── INFLUENCER CARD ─── */
+  .influencer-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .influencer-header {
+    background: var(--slate-dark);
+    padding: 14px 20px;
+    color: white;
+  }
+  .influencer-header .name {
+    font-family: 'DM Serif Text', serif;
+    font-size: 18px;
+    font-weight: 400;
+  }
+  .influencer-header .handle {
+    font-family: 'Spline Sans Mono', monospace;
+    font-size: 11px;
+    color: rgba(255,255,255,0.5);
+    margin-top: 2px;
+  }
+  .influencer-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    padding: 16px 20px;
+    gap: 12px;
+  }
+  .influencer-stat-label {
+    font-family: 'Spline Sans Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 4px;
+  }
+  .influencer-stat-value {
+    font-family: 'DM Serif Text', serif;
+    font-size: 18px;
+    color: var(--slate-dark);
+  }
+  .influencer-note {
+    padding: 10px 20px 14px;
+    font-size: 12px;
+    color: var(--text-muted);
+    border-top: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .influencer-note .tag {
+    background: var(--slate-bg);
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-size: 10px;
+    font-family: 'Spline Sans Mono', monospace;
+    color: var(--text-secondary);
+  }
+
+  /* ─── MARKET SPLIT ─── */
+  .market-split-grid {
+    display: grid;
+    grid-template-columns: 1fr 1px 1fr;
+    gap: 0;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .market-divider { background: var(--border); }
+  .market-col { padding: 20px 24px; }
+  .market-col-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
+  }
+  .market-col-title {
+    font-family: 'DM Serif Text', serif;
+    font-size: 20px;
+    color: var(--slate-dark);
+  }
+  .market-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .market-stat-label {
+    font-family: 'Spline Sans Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 3px;
+  }
+  .market-stat-value {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--slate-dark);
+  }
+
+  /* ─── PINTEREST GRID ─── */
+  .pint-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 12px;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px;
+  }
+  .pint-item { text-align: center; }
+  .pint-value {
+    font-family: 'DM Serif Text', serif;
+    font-size: 22px;
+    color: var(--slate-dark);
+  }
+  .pint-label {
+    font-family: 'Spline Sans Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-top: 4px;
+    margin-bottom: 4px;
+  }
+  .pint-delta {
+    font-size: 11px;
+    font-weight: 600;
+  }
+
+  /* ─── SOCIAL GRID ─── */
+  .social-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+  }
+
+  /* ─── TOP POSTS ─── */
+  .top-post {
+    background: var(--slate-card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px 14px;
+    margin-bottom: 8px;
+  }
+  .top-post:last-child { margin-bottom: 0; }
+  .top-post-caption {
+    font-size: 12px;
+    color: var(--text-primary);
+    margin-bottom: 6px;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    line-height: 1.4;
+  }
+  .top-post-metrics {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .top-post-metric {
+    font-family: 'Spline Sans Mono', monospace;
+    font-size: 10px;
+    color: var(--text-muted);
+  }
+  .top-post-metric span {
+    font-weight: 600;
+    color: var(--slate-dark);
+    font-size: 12px;
+    font-family: 'Work Sans', sans-serif;
+  }
+
+  /* ─── KLAVIYO BAR ─── */
+  .klav-bar {
+    background: var(--slate-bg);
+    border-radius: 8px;
+    height: 28px;
+    overflow: hidden;
+    display: flex;
+    margin: 12px 0 8px;
+  }
+  .klav-seg {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 600;
+    color: white;
+    font-family: 'Spline Sans Mono', monospace;
+    letter-spacing: 0.5px;
+    transition: width 0.4s;
+  }
+
+  /* ─── NC/RC cards ─── */
+  .nc-rc-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+
+  /* ─── FOOTER ─── */
+  .report-footer {
+    background: var(--slate-dark);
+    color: rgba(255,255,255,0.4);
+    text-align: center;
+    padding: 18px;
+    font-family: 'Spline Sans Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  /* ─── WARNING BANNER ─── */
+  .warning-banner {
+    background: #FDF5E6;
+    border: 1px solid #E8C87A;
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: 12px;
+    color: #7A5A1A;
+    margin-top: 10px;
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+  }
+
+  @media print {
+    body { background: white; }
+    .report-body { max-width: 100%; padding: 24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══ HEADER ═══ -->
+<div class="report-header">
+  <div class="header-left">
+    <div class="subtitle">kukoon — digital performance</div>
+    <h1>April 2026<br>Monthly Report</h1>
+  </div>
+  <div class="header-right">
+    <div class="rev-label">Web Revenue (inc returns)</div>
+    <div class="big-rev">£1,130,410</div>
+    <div style="margin-top:8px; display:flex; gap:8px; justify-content:flex-end; flex-wrap:wrap;">
+      <span class="pill pill-green">▲ 54.0% YoY</span>
+      <span class="pill pill-green">▲ +£16k vs target</span>
+      <span class="pill pill-neutral">Target: £1,114,400</span>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ BODY ═══ -->
+<div class="report-body">
+
+  <!-- ─── WEB SUMMARY ─── -->
+  <div class="section">
+    <div class="section-title">Web Performance</div>
+    <div class="cards-row cards-4" style="margin-bottom:14px;">
+      <div class="card card-dark">
+        <div class="card-label">Revenue exc. Returns</div>
+        <div class="card-value">£933,797</div>
+        <div class="card-sub">Returns: £167,980 &nbsp;·&nbsp; 14.9% rate</div>
+      </div>
+      <div class="card">
+        <div class="card-label">Transactions</div>
+        <div class="card-value">7,075</div>
+        <div class="card-sub"><span class="delta-up">▲ +29%</span> vs Apr 2025 (5,495)</div>
+      </div>
+      <div class="card">
+        <div class="card-label">Average Order Value</div>
+        <div class="card-value">£159.43</div>
+        <div class="card-sub"><span class="delta-up">▲ +28%</span> vs Apr 2025 (£124.18)</div>
+      </div>
+      <div class="card">
+        <div class="card-label">Sessions</div>
+        <div class="card-value">662,715</div>
+        <div class="card-sub"><span class="delta-up">▲ +79%</span> vs Apr 2025 (370,421)</div>
+      </div>
+    </div>
+    <div class="cards-row cards-4">
+      <div class="card">
+        <div class="card-label">Conversion Rate</div>
+        <div class="card-value">1.02%</div>
+        <div class="card-sub"><span class="delta-dn">▼ −0.39pp</span> vs Apr 2025 (1.41%)</div>
+      </div>
+      <div class="card">
+        <div class="card-label">Blended ROAS / MER</div>
+        <div class="card-value">4.37×</div>
+        <div class="card-sub">Rev £1.13M ÷ Spend £258.6k</div>
+      </div>
+      <div class="card">
+        <div class="card-label">Total Ad Spend</div>
+        <div class="card-value">£258,620</div>
+        <div class="card-sub">% of rev inc returns: <strong>22.9%</strong></div>
+      </div>
+      <div class="card">
+        <div class="card-label">Blended CPA</div>
+        <div class="card-value">£36.55</div>
+        <div class="card-sub">Spend ÷ Transactions</div>
+      </div>
+    </div>
+    <div class="warning-banner" style="margin-top:12px;">
+      ⚠️ <strong>Conversion rate watch:</strong> CR fell from 1.41% (Apr 2025) to 1.02% despite session volume growing +79%. High session growth is inflating the denominator — worth monitoring whether paid traffic quality has softened, or if this is a landing page/funnel issue.
+    </div>
+  </div>
+
+  <!-- ─── UK vs IRELAND ─── -->
+  <div class="section">
+    <div class="section-title">Market Split — UK vs Ireland</div>
+    <div class="market-split-grid">
+      <div class="market-col">
+        <div class="market-col-header">
+          <div class="market-col-title">🇬🇧 United Kingdom</div>
+          <span class="pill pill-neutral" style="background:#E8ECEE; color:#4A6670;">55.6% of revenue</span>
+        </div>
+        <div class="market-stats">
+          <div>
+            <div class="market-stat-label">Revenue</div>
+            <div class="market-stat-value">£623,470</div>
+          </div>
+          <div>
+            <div class="market-stat-label">Sessions</div>
+            <div class="market-stat-value">461,647 <span style="font-size:12px; color:#7A9BAA;">(69.3%)</span></div>
+          </div>
+          <div>
+            <div class="market-stat-label">Conversion Rate</div>
+            <div class="market-stat-value">0.81%</div>
+          </div>
+          <div>
+            <div class="market-stat-label">Orders</div>
+            <div class="market-stat-value">3,950</div>
+          </div>
+          <div>
+            <div class="market-stat-label">AOV</div>
+            <div class="market-stat-value">£157.83</div>
+          </div>
+        </div>
+      </div>
+      <div class="market-divider"></div>
+      <div class="market-col">
+        <div class="market-col-header">
+          <div class="market-col-title">🇮🇪 Ireland</div>
+          <span class="pill pill-neutral" style="background:#E8ECEE; color:#4A6670;">44.4% of revenue</span>
+        </div>
+        <div class="market-stats">
+          <div>
+            <div class="market-stat-label">Revenue</div>
+            <div class="market-stat-value">£506,940</div>
+          </div>
+          <div>
+            <div class="market-stat-label">Sessions</div>
+            <div class="market-stat-value">201,068 <span style="font-size:12px; color:#7A9BAA;">(30.7%)</span></div>
+          </div>
+          <div>
+            <div class="market-stat-label">Conversion Rate</div>
+            <div class="market-stat-value" style="color:var(--green);">1.52%</div>
+          </div>
+          <div>
+            <div class="market-stat-label">Orders</div>
+            <div class="market-stat-value">3,125</div>
+          </div>
+          <div>
+            <div class="market-stat-label">AOV</div>
+            <div class="market-stat-value">£161.47</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div style="margin-top:10px; padding: 10px 14px; background:white; border:1px solid var(--border); border-radius:8px; font-size:12px; color:var(--text-secondary);">
+      Ireland's conversion rate is <strong>1.9× higher</strong> than UK (1.52% vs 0.81%) despite 30% of sessions generating 44% of revenue. Ireland continues to punch well above its session weight — further supporting the case for SMS/WhatsApp launching there first.
+    </div>
+  </div>
+
+  <!-- ─── NEW vs RETURNING ─── -->
+  <div class="section">
+    <div class="section-title">Customer Type Split</div>
+    <div class="nc-rc-grid">
+      <div class="wide-card">
+        <div class="wide-card-header">
+          <h3>🆕 New Customers</h3>
+          <span class="pill pill-neutral" style="background:rgba(255,255,255,0.15);">4,900 orders · 69.3%</span>
+        </div>
+        <div class="wide-card-body">
+          <div class="cards-row cards-3">
+            <div>
+              <div class="card-label">Revenue</div>
+              <div style="font-family:'DM Serif Text',serif; font-size:22px; color:var(--slate-dark);">£842,061</div>
+              <div style="font-size:12px; color:var(--text-muted);">74.5% of total</div>
+            </div>
+            <div>
+              <div class="card-label">AOV</div>
+              <div style="font-family:'DM Serif Text',serif; font-size:22px; color:var(--slate-dark);">£172</div>
+              <div style="font-size:12px; color:var(--text-muted);">+£10 vs returning</div>
+            </div>
+            <div>
+              <div class="card-label">CAC · NC ROAS</div>
+              <div style="font-family:'DM Serif Text',serif; font-size:22px; color:var(--slate-dark);">£53</div>
+              <div style="font-size:12px; color:var(--text-muted);">NC ROAS: 3.26×</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="wide-card">
+        <div class="wide-card-header" style="background:var(--slate-mid);">
+          <h3>🔁 Returning Customers</h3>
+          <span class="pill pill-neutral" style="background:rgba(255,255,255,0.15);">2,222 orders · 31.4%</span>
+        </div>
+        <div class="wide-card-body">
+          <div class="cards-row cards-3">
+            <div>
+              <div class="card-label">Revenue</div>
+              <div style="font-family:'DM Serif Text',serif; font-size:22px; color:var(--slate-dark);">£324,612</div>
+              <div style="font-size:12px; color:var(--text-muted);">28.7% of total</div>
+            </div>
+            <div>
+              <div class="card-label">AOV</div>
+              <div style="font-family:'DM Serif Text',serif; font-size:22px; color:var(--slate-dark);">£146</div>
+              <div style="font-size:12px; color:var(--text-muted);">Lower than new</div>
+            </div>
+            <div>
+              <div class="card-label">Zero media cost</div>
+              <div style="font-family:'DM Serif Text',serif; font-size:22px; color:var(--green);">£0 CAC</div>
+              <div style="font-size:12px; color:var(--text-muted);">Owned channel return</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── PAID MEDIA SPEND ─── -->
+  <div class="section">
+    <div class="section-title">Paid Media — Channel Spend Breakdown</div>
+    <div class="split-row">
+      <div class="wide-card">
+        <div class="wide-card-header">
+          <h3>Spend Allocation</h3>
+          <span style="font-family:'Spline Sans Mono',monospace; font-size:11px; color:rgba(255,255,255,0.6);">Total: £258,620</span>
+        </div>
+        <div class="wide-card-body">
+          <div class="bar-chart">
+            <div class="bar-row">
+              <div class="bar-label">Meta</div>
+              <div class="bar-track"><div class="bar-fill" style="width:49.4%; background:var(--slate-dark);"></div></div>
+              <div class="bar-value">£127,933</div>
+              <div class="bar-pct">49.4%</div>
+            </div>
+            <div class="bar-row">
+              <div class="bar-label">Google</div>
+              <div class="bar-track"><div class="bar-fill" style="width:39.1%; background:var(--accent);"></div></div>
+              <div class="bar-value">£101,006</div>
+              <div class="bar-pct">39.1%</div>
+            </div>
+            <div class="bar-row">
+              <div class="bar-label">TikTok</div>
+              <div class="bar-track"><div class="bar-fill" style="width:7.9%; background:var(--accent-warm);"></div></div>
+              <div class="bar-value">£20,354</div>
+              <div class="bar-pct">7.9%</div>
+            </div>
+            <div class="bar-row">
+              <div class="bar-label">Pinterest</div>
+              <div class="bar-track"><div class="bar-fill" style="width:2.2%; background:var(--slate-light);"></div></div>
+              <div class="bar-value">£5,712</div>
+              <div class="bar-pct">2.2%</div>
+            </div>
+            <div class="bar-row">
+              <div class="bar-label">Microsoft</div>
+              <div class="bar-track"><div class="bar-fill" style="width:1.1%; background:#BDCDD4;"></div></div>
+              <div class="bar-value">£2,957</div>
+              <div class="bar-pct">1.1%</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="wide-card">
+        <div class="wide-card-header">
+          <h3>YoY Spend Comparison</h3>
+        </div>
+        <div class="wide-card-body">
+          <table>
+            <thead>
+              <tr>
+                <th>Channel</th>
+                <th class="num">Apr 2025</th>
+                <th class="num">Apr 2026</th>
+                <th class="num">Change</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="bold">Meta / Facebook</td>
+                <td class="num">£89,580</td>
+                <td class="num">£127,933</td>
+                <td class="num"><span class="delta-up">▲ +43%</span></td>
+              </tr>
+              <tr>
+                <td class="bold">Google</td>
+                <td class="num">£51,100</td>
+                <td class="num">£101,006</td>
+                <td class="num"><span class="delta-up">▲ +98%</span></td>
+              </tr>
+              <tr>
+                <td class="bold">TikTok</td>
+                <td class="num">£21,116</td>
+                <td class="num">£20,354</td>
+                <td class="num"><span class="delta-dn">▼ −4%</span></td>
+              </tr>
+              <tr>
+                <td class="bold">Pinterest</td>
+                <td class="num">£1,430</td>
+                <td class="num">£5,712</td>
+                <td class="num"><span class="delta-up">▲ +300%</span></td>
+              </tr>
+              <tr>
+                <td class="bold">Microsoft</td>
+                <td class="num">£3,615</td>
+                <td class="num">£2,957</td>
+                <td class="num"><span class="delta-dn">▼ −18%</span></td>
+              </tr>
+            </tbody>
+            <tfoot>
+              <tr>
+                <td class="bold">Total</td>
+                <td class="num bold">£166,841</td>
+                <td class="num bold">£257,962</td>
+                <td class="num bold"><span class="delta-up">▲ +55%</span></td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── KLAVIYO ─── -->
+  <div class="section">
+    <div class="section-title">Klaviyo — Email &amp; Owned Channels</div>
+    <div class="wide-card">
+      <div class="wide-card-header">
+        <h3>Attributed Conversions — April 2026</h3>
+        <span class="pill pill-green">▲ +6.81% vs previous period</span>
+      </div>
+      <div class="wide-card-body">
+        <div class="cards-row cards-3" style="margin-bottom:20px;">
+          <div class="card card-dark">
+            <div class="card-label">Total Attributed Revenue</div>
+            <div class="card-value">£241,454</div>
+            <div class="card-sub"><span style="color:rgba(255,255,255,0.5);">Placed Order conversion metric</span></div>
+          </div>
+          <div class="card">
+            <div class="card-label">Campaigns</div>
+            <div class="card-value">£97,110</div>
+            <div class="card-sub">40% of Klaviyo total</div>
+          </div>
+          <div class="card">
+            <div class="card-label">Flows</div>
+            <div class="card-value">£144,343</div>
+            <div class="card-sub">60% of Klaviyo total · always-on</div>
+          </div>
+        </div>
+        <div>
+          <div style="font-family:'Spline Sans Mono',monospace; font-size:9px; letter-spacing:2px; text-transform:uppercase; color:var(--text-muted); margin-bottom:6px;">Revenue attribution split</div>
+          <div class="klav-bar">
+            <div class="klav-seg" style="width:60%; background:var(--green);">FLOWS 60%</div>
+            <div class="klav-seg" style="width:40%; background:var(--accent);">CAMPAIGNS 40%</div>
+          </div>
+          <div style="font-size:12px; color:var(--text-muted);">
+            Flows continue to outperform campaigns — driven predominantly by Browse Abandonment, Abandoned Cart, and Welcome sequences. April's campaign bump (+6.81% overall) suggests send cadence / creative quality is improving.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── INFLUENCER ─── -->
+  <div class="section">
+    <div class="section-title">Paid Influencer</div>
+    <div class="split-row">
+
+      <div class="influencer-card">
+        <div class="influencer-header" style="background: linear-gradient(135deg, #2B3A42, #4A6670);">
+          <div style="display:flex; justify-content:space-between; align-items:flex-start;">
+            <div>
+              <div class="name">Rachel Gorry</div>
+              <div class="handle">@rachelgorryx · 314k followers · 23 The Agency</div>
+            </div>
+            <span class="pill pill-green">ROAS 2.92×</span>
+          </div>
+        </div>
+        <div class="influencer-stats">
+          <div>
+            <div class="influencer-stat-label">Fee</div>
+            <div class="influencer-stat-value">£5,500</div>
+          </div>
+          <div>
+            <div class="influencer-stat-label">Gross Revenue</div>
+            <div class="influencer-stat-value">£19,750</div>
+          </div>
+          <div>
+            <div class="influencer-stat-label">Rev exc Returns</div>
+            <div class="influencer-stat-value">£12,264</div>
+          </div>
+          <div>
+            <div class="influencer-stat-label">Returns</div>
+            <div class="influencer-stat-value" style="color:var(--red);">£7,486</div>
+          </div>
+          <div>
+            <div class="influencer-stat-label">Views</div>
+            <div class="influencer-stat-value">410k</div>
+          </div>
+          <div>
+            <div class="influencer-stat-label">Engagements</div>
+            <div class="influencer-stat-value">83</div>
+          </div>
+          <div>
+            <div class="influencer-stat-label">Orders</div>
+            <div class="influencer-stat-value">6,764</div>
+          </div>
+          <div>
+            <div class="influencer-stat-label">Clean ROAS</div>
+            <div class="influencer-stat-value">2.23×</div>
+          </div>
+        </div>
+        <div class="influencer-note">
+          <span class="tag">Campaign: 04–07 Apr</span>
+          <span class="tag">Reporting: 07 May</span>
+          <span style="color:var(--red);">⚠ Returns rate ~38% — high. Monitor closely.</span>
+        </div>
+      </div>
+
+      <div class="influencer-card">
+        <div class="influencer-header" style="background: linear-gradient(135deg, #3D5060, #5C7A88);">
+          <div style="display:flex; justify-content:space-between; align-items:flex-start;">
+            <div>
+              <div class="name">Hayley Stuart</div>
+              <div class="handle">@iamhayleystuart · 332k followers · Self-managed</div>
+            </div>
+            <span class="pill pill-neutral" style="background:rgba(255,255,255,0.15);">ROAS 1.86× (early)</span>
+          </div>
+        </div>
+        <div class="influencer-stats">
+          <div>
+            <div class="influencer-stat-label">Fee</div>
+            <div class="influencer-stat-value">£5,000</div>
+          </div>
+          <div>
+            <div class="influencer-stat-label">Gross Revenue</div>
+            <div class="influencer-stat-value">£977</div>
+          </div>
+          <div>
+            <div class="influencer-stat-label">Orders (value)</div>
+            <div class="influencer-stat-value">£526</div>
+          </div>
+          <div>
+            <div class="influencer-stat-label">Views</div>
+            <div class="influencer-stat-value">52k</div>
+          </div>
+        </div>
+        <div class="influencer-note">
+          <span class="tag">Campaign: 19–26 Apr</span>
+          <span class="tag">Reporting: 26 May</span>
+          <span style="color:var(--accent-warm);">⏳ Attribution window still open — numbers incomplete. Review at May close.</span>
+        </div>
+      </div>
+
+    </div>
+    <div style="margin-top:10px; padding:10px 14px; background:white; border:1px solid var(--border); border-radius:8px; font-size:12px; color:var(--text-secondary);">
+      <strong>Combined influencer investment this month: £10,500.</strong> Rachel's clean ROAS (exc returns) sits at 2.23× — below blended paid ROAS of 4.37× but generating brand reach + top-of-funnel volume. The returns rate on Rachel's campaign (38%) warrants a product/size guidance conversation with the creator ahead of any renewal. Hayley's numbers are too early to judge — revisit at May reporting window.
+    </div>
+  </div>
+
+  <!-- ─── ORGANIC SOCIAL ─── -->
+  <div class="section">
+    <div class="section-title">Organic Social — Instagram</div>
+    <div class="cards-row cards-4" style="margin-bottom:14px;">
+      <div class="card card-dark">
+        <div class="card-label">Total Views (April)</div>
+        <div class="card-value">~249.8k</div>
+        <div class="card-sub">25 posts published</div>
+      </div>
+      <div class="card">
+        <div class="card-label">Total Reach</div>
+        <div class="card-value">~120.4k</div>
+        <div class="card-sub">Unique accounts reached</div>
+      </div>
+      <div class="card">
+        <div class="card-label">Total Likes</div>
+        <div class="card-value">~954</div>
+        <div class="card-sub">Avg 38 per post</div>
+      </div>
+      <div class="card">
+        <div class="card-label">Total Shares</div>
+        <div class="card-value">~45</div>
+        <div class="card-sub">Avg 1.8 per post</div>
+      </div>
+    </div>
+    <div class="split-row">
+      <div class="wide-card">
+        <div class="wide-card-header"><h3>Top Posts — Instagram</h3></div>
+        <div class="wide-card-body">
+          <div class="top-post">
+            <div class="top-post-caption">🌵 Southwestern Edit basket picker video — "Which ones going in your basket?" (Apr 13)</div>
+            <div class="top-post-metrics">
+              <div class="top-post-metric">VIEWS <span>64,263</span></div>
+              <div class="top-post-metric">REACH <span>3,299</span></div>
+              <div class="top-post-metric">LIKES <span>35</span></div>
+              <div class="top-post-metric">SHARES <span>6</span></div>
+            </div>
+          </div>
+          <div class="top-post">
+            <div class="top-post-caption">📸 Family photoshoot with Rachel — washable rugs + Irish weather (Apr 14)</div>
+            <div class="top-post-metrics">
+              <div class="top-post-metric">VIEWS <span>27,211</span></div>
+              <div class="top-post-metric">REACH <span>13,055</span></div>
+              <div class="top-post-metric">LIKES <span>184</span></div>
+              <div class="top-post-metric">SHARES <span>4</span></div>
+            </div>
+          </div>
+          <div class="top-post">
+            <div class="top-post-caption">😱 Top 5 Interior Horror Movies (second repost) — "And that's why I go washable" (Apr 23)</div>
+            <div class="top-post-metrics">
+              <div class="top-post-metric">VIEWS <span>9,951</span></div>
+              <div class="top-post-metric">REACH <span>7,577</span></div>
+              <div class="top-post-metric">LIKES <span>25</span></div>
+            </div>
+          </div>
+          <div class="top-post">
+            <div class="top-post-caption">🛁 "My top 5 horror movies in the interior world" — original washable hook (Apr 9)</div>
+            <div class="top-post-metrics">
+              <div class="top-post-metric">VIEWS <span>20,089</span></div>
+              <div class="top-post-metric">REACH <span>12,712</span></div>
+              <div class="top-post-metric">LIKES <span>26</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="wide-card">
+        <div class="wide-card-header"><h3>Content Themes — April</h3></div>
+        <div class="wide-card-body">
+          <table>
+            <thead>
+              <tr><th>Theme</th><th class="num">Posts</th><th>Notes</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Spring reset / room transformation</td><td class="num">5</td><td style="color:var(--green); font-size:12px;">Strong hook format</td></tr>
+              <tr><td>Southwestern Edit launch</td><td class="num">4</td><td style="font-size:12px;">New collection push</td></tr>
+              <tr><td>Colour Without Fear series</td><td class="num">3</td><td style="font-size:12px;">Education series launch</td></tr>
+              <tr><td>Jute / Peter Irvine carry-on</td><td class="num">3</td><td style="font-size:12px;">Post-collab content</td></tr>
+              <tr><td>Rug styling tips / saves</td><td class="num">4</td><td style="color:var(--green); font-size:12px;">High save/share ratio</td></tr>
+              <tr><td>Washable hooks / humour</td><td class="num">3</td><td style="color:var(--green); font-size:12px;">Best performing format</td></tr>
+              <tr><td>Family photoshoot / brand</td><td class="num">2</td><td style="font-size:12px;">Top likes performer</td></tr>
+              <tr><td>Community / colour combos</td><td class="num">3</td><td style="font-size:12px;">Low engagement</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── FACEBOOK ─── -->
+  <div class="section">
+    <div class="section-title">Organic Social — Facebook</div>
+    <div class="cards-row cards-4" style="margin-bottom:14px;">
+      <div class="card card-dark">
+        <div class="card-label">Total Views (April)</div>
+        <div class="card-value">~125.6k</div>
+        <div class="card-sub">26 posts published</div>
+      </div>
+      <div class="card">
+        <div class="card-label">Total Reach</div>
+        <div class="card-value">~118.6k</div>
+        <div class="card-sub">Skewed by 1 viral post</div>
+      </div>
+      <div class="card">
+        <div class="card-label">Total Likes</div>
+        <div class="card-value">~161</div>
+        <div class="card-sub">Avg 6 per post</div>
+      </div>
+      <div class="card">
+        <div class="card-label">Standout Post</div>
+        <div class="card-value">58k+</div>
+        <div class="card-sub">Horror movies reel (Apr 23)</div>
+      </div>
+    </div>
+    <div class="split-row">
+      <div class="wide-card">
+        <div class="wide-card-header"><h3>Top Posts — Facebook</h3></div>
+        <div class="wide-card-body">
+          <div class="top-post">
+            <div class="top-post-caption">😱 "Top 5 horror movies" reel — washable rug angle (Apr 23)</div>
+            <div class="top-post-metrics">
+              <div class="top-post-metric">VIEWS <span>58,075</span></div>
+              <div class="top-post-metric">REACH <span>60,823</span></div>
+              <div class="top-post-metric">LIKES <span>19</span></div>
+              <div class="top-post-metric">AVG VIEW <span>3.4s</span></div>
+            </div>
+          </div>
+          <div class="top-post">
+            <div class="top-post-caption">📸 Family photoshoot — washable + Irish weather. Great link through (Apr 14)</div>
+            <div class="top-post-metrics">
+              <div class="top-post-metric">VIEWS <span>9,242</span></div>
+              <div class="top-post-metric">REACH <span>6,254</span></div>
+              <div class="top-post-metric">LIKES <span>32</span></div>
+            </div>
+          </div>
+          <div class="top-post">
+            <div class="top-post-caption">👩‍💼 Anne McAreavey (STATSports) visit to Kukoon HQ (Apr 16)</div>
+            <div class="top-post-metrics">
+              <div class="top-post-metric">VIEWS <span>8,026</span></div>
+              <div class="top-post-metric">REACH <span>5,811</span></div>
+              <div class="top-post-metric">LIKES <span>18</span></div>
+            </div>
+          </div>
+          <div class="top-post">
+            <div class="top-post-caption">🏃 Marathon team + Evora Hospice fundraiser (Apr 8)</div>
+            <div class="top-post-metrics">
+              <div class="top-post-metric">VIEWS <span>5,923</span></div>
+              <div class="top-post-metric">REACH <span>4,259</span></div>
+              <div class="top-post-metric">SHARES <span>1</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="wide-card">
+        <div class="wide-card-header"><h3>Facebook Observations</h3></div>
+        <div class="wide-card-body" style="font-size:13px; color:var(--text-secondary); line-height:1.7;">
+          <p style="margin-bottom:10px;">📌 <strong>One post drove the majority of reach.</strong> The "horror movies" reel (58k views, 61k reach) represented ~49% of all April Facebook views alone. Facebook reach is structurally dependent on reel virality rather than organic post reach.</p>
+          <p style="margin-bottom:10px;">📌 <strong>Brand/culture content outperforms product posts</strong> on this channel — the photoshoot, Anne McAreavey visit, and marathon posts all performed significantly better than product-focused content.</p>
+          <p style="margin-bottom:10px;">📌 <strong>Average video watch time is healthy</strong> across reels (3.5–6.5s range) suggesting hooks are working — but link click data is sparse, indicating Facebook organic drives awareness rather than direct conversion.</p>
+          <p>📌 <strong>The Evora Hospice fundraiser</strong> was a strong community moment — good brand equity play even with modest engagement numbers.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── PINTEREST ─── -->
+  <div class="section">
+    <div class="section-title">Pinterest Organic — April 2026</div>
+    <div class="pint-grid" style="margin-bottom:12px;">
+      <div class="pint-item">
+        <div class="pint-value">712.8k</div>
+        <div class="pint-label">Impressions</div>
+        <div class="pint-delta delta-dn">▼ 42%</div>
+      </div>
+      <div class="pint-item">
+        <div class="pint-value">9.71k</div>
+        <div class="pint-label">Engagements</div>
+        <div class="pint-delta delta-dn">▼ 25%</div>
+      </div>
+      <div class="pint-item">
+        <div class="pint-value">693</div>
+        <div class="pint-label">Outbound Clicks</div>
+        <div class="pint-delta delta-dn">▼ 43%</div>
+      </div>
+      <div class="pint-item">
+        <div class="pint-value">872</div>
+        <div class="pint-label">Saves</div>
+        <div class="pint-delta delta-dn">▼ 3.7%</div>
+      </div>
+      <div class="pint-item">
+        <div class="pint-value">496.1k</div>
+        <div class="pint-label">Total Audience</div>
+        <div class="pint-delta delta-dn">▼ 33%</div>
+      </div>
+      <div class="pint-item">
+        <div class="pint-value">7.33k</div>
+        <div class="pint-label">Engaged Audience</div>
+        <div class="pint-delta delta-dn">▼ 16%</div>
+      </div>
+    </div>
+    <div class="warning-banner">
+      ⚠️ <strong>Pinterest Organic declining across the board.</strong> Impressions down 42%, outbound clicks down 43% vs the prior 29-day period. Saves are the most resilient metric (only −3.7%), suggesting content quality is holding but distribution is falling. This could reflect seasonal algorithmic shifts post-peak-home-decor season, lower pin publishing frequency in April, or growing reliance on paid pins cannibalising organic reach. With Pinterest paid spend up £4.3k YoY, it's worth reviewing whether organic is being crowded out. Recommend auditing posting frequency and pin format (static vs idea pins) for May.
+    </div>
+  </div>
+
+  <!-- ─── SUMMARY TABLE ─── -->
+  <div class="section">
+    <div class="section-title">April Summary — At a Glance</div>
+    <div class="wide-card">
+      <div class="wide-card-body" style="padding:0;">
+        <table>
+          <thead>
+            <tr>
+              <th>Channel</th>
+              <th>Primary Metric</th>
+              <th class="num">Value</th>
+              <th class="num">vs Prior</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="bold">Web Revenue</td>
+              <td>Total revenue inc returns</td>
+              <td class="num bold">£1,130,410</td>
+              <td class="num"><span class="delta-up">▲ +54% YoY</span></td>
+              <td><span style="color:var(--green); font-weight:600;">✓ Target Beat</span></td>
+            </tr>
+            <tr>
+              <td class="bold">Paid Media</td>
+              <td>Blended ROAS / Total Spend</td>
+              <td class="num bold">4.37× / £258,620</td>
+              <td class="num">Spend ▲ +55% YoY</td>
+              <td><span style="color:var(--green); font-weight:600;">✓ On Track</span></td>
+            </tr>
+            <tr>
+              <td class="bold">Klaviyo</td>
+              <td>Attributed Revenue</td>
+              <td class="num bold">£241,454</td>
+              <td class="num"><span class="delta-up">▲ +6.81%</span></td>
+              <td><span style="color:var(--green); font-weight:600;">✓ Growing</span></td>
+            </tr>
+            <tr>
+              <td class="bold">Influencer</td>
+              <td>Rachel Gorry ROAS (gross)</td>
+              <td class="num bold">2.92×</td>
+              <td class="num">Returns rate: 38%</td>
+              <td><span style="color:var(--accent-warm); font-weight:600;">⚠ Watch Returns</span></td>
+            </tr>
+            <tr>
+              <td class="bold">Organic Instagram</td>
+              <td>Total Views / Posts</td>
+              <td class="num bold">~249.8k / 25</td>
+              <td class="num">—</td>
+              <td><span style="color:var(--accent); font-weight:600;">→ Stable</span></td>
+            </tr>
+            <tr>
+              <td class="bold">Organic Facebook</td>
+              <td>Total Views / Posts</td>
+              <td class="num bold">~125.6k / 26</td>
+              <td class="num">1 viral post = 46% of total</td>
+              <td><span style="color:var(--accent); font-weight:600;">→ Reel-dependent</span></td>
+            </tr>
+            <tr>
+              <td class="bold">Pinterest Organic</td>
+              <td>Impressions</td>
+              <td class="num bold">712.8k</td>
+              <td class="num"><span class="delta-dn">▼ −42%</span></td>
+              <td><span style="color:var(--red); font-weight:600;">↓ Declining</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ═══ FOOTER ═══ -->
+<div class="report-footer">
+  kukoon rugs · digital performance · april 2026 · internal use only
+</div>
+
+</body>
+</html>
